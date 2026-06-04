@@ -1,0 +1,36 @@
+<main class="todo-shell">
+  <section class="todo-panel" aria-labelledby="todo-title">
+    <div class="todo-header">
+      <p class="eyebrow">Daily planner</p>
+      <h1 id="todo-title">To Do List</h1>
+    </div>
+
+    <div class="addTask">
+      <input
+        type="text"
+        [value]="title()"
+        (input)="title.set($any($event.target).value)"
+        placeholder="Add a new task"
+        aria-label="New task"
+      >
+      <button type="button" (click)="addTask()">Add</button>
+    </div>
+
+<ul class="tasks">
+  @for(item of tasks(); track item){
+    @if(item.completed == false){
+
+      <li class="task-list">
+        <span class="task-number">{{$index+1}}</span>
+        <span class="task-title">{{item.title}}</span>
+        <button type="button" class="delete-button" (click)="deleteTask(item.id)">Delete</button>
+      </li>
+    }
+  }
+  @empty{
+    <li class="empty-state">No tasks found</li>
+  }
+</ul>
+  </section>
+</main>
+
